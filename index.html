@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>プライバシーポリシー | コミック本棚</title>
+<style>
+  :root {
+    --paper: #f8f6f3;
+    --paper-raised: #ffffff;
+    --ink: #2a2632;
+    --ink-soft: #6e6879;
+    --ink-faint: #948d9e;
+    --accent: #8878a8;
+    --accent-ink: #5c4d82;
+    --accent-soft: #efeaf7;
+    --line: #e3deea;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1c1a20;
+      --paper-raised: #24212a;
+      --ink: #ede9f2;
+      --ink-soft: #a9a3b5;
+      --ink-faint: #7c7688;
+      --accent: #b6a6dc;
+      --accent-ink: #d6c9f0;
+      --accent-soft: #332c40;
+      --line: #38323f;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
+      "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: var(--accent);
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    gap: 3px;
+  }
+
+  .mark span {
+    display: block;
+    width: 5px;
+    background: var(--paper-raised);
+    border-radius: 1px;
+  }
+
+  .mark span:nth-child(1) { height: 16px; }
+  .mark span:nth-child(2) { height: 22px; }
+  .mark span:nth-child(3) { height: 14px; }
+  .mark span:nth-child(4) { height: 19px; }
+
+  .masthead-text .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-ink);
+    text-transform: uppercase;
+  }
+
+  .masthead-text h1 {
+    margin: 0.15rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+  }
+
+  .lede {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 1.25rem 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .lede dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1.25rem;
+  }
+
+  .lede dt {
+    color: var(--ink-faint);
+    font-weight: 500;
+  }
+
+  .lede dd {
+    margin: 0;
+  }
+
+  .intro {
+    margin: 2rem 0 3rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    max-width: 62ch;
+  }
+
+  section {
+    margin-bottom: 2.75rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-radius: 8px;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  section > p, section > ul, section > table {
+    margin-left: 2.85rem;
+  }
+
+  p {
+    margin: 0 0 0.9rem;
+    max-width: 66ch;
+  }
+
+  ul {
+    margin: 0 0 0.9rem;
+    padding-left: 1.1rem;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+    max-width: 62ch;
+  }
+
+  li:last-child { margin-bottom: 0; }
+
+  .datatable {
+    width: calc(100% - 2.85rem);
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .datatable th,
+  .datatable td {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .datatable tr:last-child td { border-bottom: none; }
+
+  .datatable th {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 700;
+    width: 34%;
+  }
+
+  .table-wrap {
+    margin-left: 2.85rem;
+    overflow-x: auto;
+  }
+
+  .table-wrap .datatable { width: 100%; margin-left: 0; }
+
+  a {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .contact-card {
+    margin: 3rem 0 0;
+    padding: 1.5rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .contact-card h2 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .contact-card p { margin-bottom: 0.4rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-faint);
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="masthead">
+    <div class="mark" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="masthead-text">
+      <div class="eyebrow">Privacy Policy</div>
+      <h1>コミック本棚 プライバシーポリシー</h1>
+    </div>
+  </div>
+
+  <div class="lede">
+    <dl>
+      <dt>制定日</dt>
+      <dd>2026年7月19日</dd>
+      <dt>最終改定日</dt>
+      <dd>2026年7月19日</dd>
+      <dt>運営者</dt>
+      <dd>ゼロイチ（個人開発）</dd>
+      <dt>連絡先</dt>
+      <dd><a href="mailto:clockworkorange1019+comichondana@gmail.com">clockworkorange1019+comichondana@gmail.com</a></dd>
+    </dl>
+  </div>
+
+  <p class="intro">
+    「コミック本棚」（以下「本アプリ」）は、読んだコミックの巻数を記録するためのアプリケーションです。本ポリシーは、本アプリの利用にあたって取得・利用する情報について説明するものです。本アプリをご利用いただくことで、本ポリシーに同意いただいたものとみなします。
+  </p>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">1</span>
+      <h2>アカウント登録について</h2>
+    </div>
+    <p>
+      本アプリはユーザー登録・ログイン機能を持ちません。氏名・メールアドレス・電話番号など、個人を特定できる情報の入力を求めることはありません。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">2</span>
+      <h2>取得する情報と利用目的</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="datatable">
+        <tr>
+          <th>情報の種類</th>
+          <td>登録したコミック情報（作品名・表紙画像URL・読んだ巻数・評価・コメント等）</td>
+        </tr>
+        <tr>
+          <th>保存場所</th>
+          <td>お使いの端末内のみ（アプリのローカルデータベース）。当方のサーバーには送信・保存されません。アプリをアンインストールすると同時に削除されます。</td>
+        </tr>
+        <tr>
+          <th>利用目的</th>
+          <td>本棚の表示、読破ランクの算出、おすすめ機能、新刊発売通知の判定のため</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">3</span>
+      <h2>外部サービスとの通信</h2>
+    </div>
+    <p>
+      本アプリは以下の機能のために、外部サービスへ検索キーワード（作品タイトル等）を送信します。個人を特定する情報は含まれません。
+    </p>
+    <div class="table-wrap">
+      <table class="datatable">
+        <tr>
+          <th>楽天ウェブサービス</th>
+          <td>作品検索・表紙画像・発売日情報の取得のために利用しています。<br /><a href="https://corp.rakuten.co.jp/privacy/" target="_blank" rel="noreferrer">楽天グループ プライバシーポリシー</a></td>
+        </tr>
+        <tr>
+          <th>openBD</th>
+          <td>表紙画像取得のフォールバックとして利用しています（登録不要の公開API）。</td>
+        </tr>
+        <tr>
+          <th>AniList</th>
+          <td>最終巻数・ジャンル情報の取得、およびおすすめ機能のために利用しています。<br /><a href="https://anilist.co/terms" target="_blank" rel="noreferrer">AniList Terms &amp; Privacy</a></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">4</span>
+      <h2>広告配信（Google AdMob）</h2>
+    </div>
+    <p>
+      本アプリは広告表示のために Google AdMob を利用しています。AdMob は広告配信・パーソナライズのため、広告識別子（Advertising ID）等の情報を Google のポリシーに基づき取得する場合があります。詳細は下記をご参照ください。
+    </p>
+    <ul>
+      <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer">Google 広告ポリシー</a></li>
+      <li><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google プライバシーポリシー</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">5</span>
+      <h2>アプリ内課金</h2>
+    </div>
+    <p>
+      本アプリはプレミアムプランの購入機能（非消費型・買い切り）を提供しています。決済処理は Google Play の課金システムを通じて行われ、クレジットカード番号等の決済情報を当方が取得・保存することはありません。購入状態はお使いの端末に保存されます。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">6</span>
+      <h2>通知機能</h2>
+    </div>
+    <p>
+      本アプリは、登録したシリーズの新刊発売を知らせるため、端末のローカル通知機能を利用します。通知の判定に必要な情報（作品タイトル等）が上記「3. 外部サービスとの通信」に記載のサービスへ送信される場合がありますが、通知自体は端末内で完結し、外部への通知配信サーバーは利用していません。通知は端末の設定からいつでもオフにできます。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">7</span>
+      <h2>アフィリエイトリンク</h2>
+    </div>
+    <p>
+      本アプリには楽天アフィリエイトプログラムによるリンクが含まれます。リンク経由で商品を購入された場合、当方が成果報酬を受け取ることがありますが、購入手続きは楽天のサービス上で行われ、当方が決済情報を取得することはありません。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">8</span>
+      <h2>第三者提供</h2>
+    </div>
+    <p>
+      当方は、法令に基づく場合を除き、取得した情報を本人の同意なく第三者に提供することはありません。なお「3. 外部サービスとの通信」「4. 広告配信」に記載のサービスへの情報送信は、各サービス提供者独自のポリシーに基づき行われます。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">9</span>
+      <h2>お子様のご利用について</h2>
+    </div>
+    <p>
+      本アプリは個人情報の入力を求めない設計としていますが、13歳未満のお子様がご利用になる場合は、保護者の方の同意・監督のもとでご利用ください。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="section-num">10</span>
+      <h2>ポリシーの変更</h2>
+    </div>
+    <p>
+      本ポリシーの内容は、法令の変更やサービス内容の変更に伴い、予告なく改定することがあります。重要な変更を行う場合は、アプリ内または本ページにて周知します。
+    </p>
+  </section>
+
+  <div class="contact-card">
+    <h2>お問い合わせ</h2>
+    <p>本ポリシーに関するご質問・ご意見は、下記メールアドレスまでご連絡ください。</p>
+    <p><a href="mailto:clockworkorange1019+comichondana@gmail.com">clockworkorange1019+comichondana@gmail.com</a></p>
+  </div>
+
+  <footer>
+    コミック本棚 プライバシーポリシー ・ 制定日 2026年7月19日
+  </footer>
+</div>
+</body>
+</html>
